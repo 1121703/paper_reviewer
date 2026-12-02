@@ -4,6 +4,22 @@
 
 ---
 
+## 🌐 互動式參考網頁介紹（HTML Guide）
+
+本專案附帶一份互動式英文參考網頁（`Bioinformatics_AI_Review_and_Writing_Guide_2026.html`），專為計算生物學與生物資訊實驗室設計，完整整理並比較了 **8 套 AI 學術輔助工具**（4 套審稿稽核系統 + 4 套多代理人論文寫作框架）。
+
+### 網頁主要內容與分頁功能
+
+* **All 8 Tools / 分類卡片檢視**：支援關鍵字搜尋與標籤篩選（如 `SKILL.md Native (Zero API Key)`、`Bioinformatics-Specific`、`End-to-End LaTeX + Figures`），快速查看每套工具的開發機構、核心亮點、適用場景與 GitHub 連結：
+  * **4 套同儕審查與稽核工具（Peer-Review Agents）**：`veg/BARS`、`K-Dense-AI (peer-review)`、`ELIXIR DOME-ML`、`AllenAI MARG`。
+  * **4 套自動化論文寫作框架（Paper-Writing Frameworks）**：`PaperOrchestra`（Google Research）、`Agent Laboratory`、`The AI Scientist v2`（Sakana AI）、`Stanford STORM`。
+* **Comparison Matrix & Lab Workflow（技術比較矩陣與實驗室流程）**：提供 8 套工具的橫向規格對照表（涵蓋生資資料洩漏嚴謹度、文獻引用查核與整合模式），以及從「資料彙整 → 多代理人草稿 → 生資方法學稽核 → 最終模擬預審」的四步驟建議工作流。
+* **Bioinformatics Pre-Review Prompt（統一預審提示詞）**：內建整合了 ELIXIR DOME 與 `veg/BARS` 嚴格標準的系統提示詞（System Prompt），點擊 **Copy Full Prompt** 即可一鍵複製使用。
+
+> **💡 使用方式：** 直接雙擊 HTML 檔案以瀏覽器開啟即可離線瀏覽；若上傳至 GitHub，亦可開啟 **GitHub Pages** 作為實驗室的線上工具指南。
+
+---
+
 ## 🛠️ 工具總覽
 
 | 工具名稱 | 定位與特色 | 需要額外 API Key？ | 在 Antigravity IDE 的執行方式 |
