@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agents for Bioinformatics Peer Review & Scientific Paper Writing (2026 Guide)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #059669;
+      --accent-light: #ecfdf5;
+      --badge-rev: #eff6ff;
+      --badge-rev-txt: #1d4ed8;
+      --badge-wrt: #ecfdf5;
+      --badge-wrt-txt: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    h1 { margin: 12px 0 10px; font-size: 28px; line-height: 1.25; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 15px; max-width: 900px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.18); }
+    .tab-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+    .ft-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ft-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    input.search {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 250px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+    .badge.review { background: var(--badge-rev); color: var(--badge-rev-txt); }
+    .badge.writing { background: var(--badge-wrt); color: var(--badge-wrt-txt); }
+    .org { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .card h3 { margin: 4px 0 8px; font-size: 18px; color: var(--text); }
+    .card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+    .card ul { margin: 0 0 16px; padding-left: 18px; font-size: 13px; color: #1e293b; }
+    .card li { margin-bottom: 6px; }
+    .card-footer { border-top: 1px solid var(--border); padding-top: 12px; font-size: 12.5px; }
+    .links { margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .links a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .step-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 13px;
+    }
+    .step-num { font-size: 11px; font-weight: 800; color: var(--primary); letter-spacing: 0.05em; }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 18px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span>Computational Biology &amp; Bioinformatics Lab Reference</span>
+        <span>4 Peer-Review Auditors • 4 Multi-Agent Paper Writers</span>
+      </div>
+      <h1>AI Agents for Bioinformatics Peer Review &amp; Automated Scientific Paper Writing</h1>
+      <p>
+        A structured English reference comparing four rigorous peer-review &amp; methodological auditing frameworks with four automated multi-agent paper-writing systems—designed for computational biology groups targeting <em>Bioinformatics</em>, <em>Nucleic Acids Research (NAR)</em>, <em>Briefings in Bioinformatics</em>, and <em>Nature Machine Intelligence</em>.
+      </p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">All 8 Tools</button>
+        <button class="tab-btn" id="tab-review" onclick="switchTab('review')">4 Peer-Review Agents</button>
+        <button class="tab-btn" id="tab-writing" onclick="switchTab('writing')">4 Paper-Writing Frameworks</button>
+        <button class="tab-btn" id="tab-matrix" onclick="switchTab('matrix')">Comparison Matrix &amp; Lab Workflow</button>
+        <button class="tab-btn" id="tab-prompt" onclick="switchTab('prompt')">Bioinformatics Pre-Review Prompt</button>
+      </div>
+    </header>
+
+    <div class="toolbar" id="filter-bar">
+      <div class="filter-group">
+        <span>Filter:</span>
+        <button class="ft-btn active" id="ft-ALL" onclick="filterTag('ALL')">All</button>
+        <button class="ft-btn" id="ft-SKILL" onclick="filterTag('SKILL')">SKILL.md Native (Zero API Key)</button>
+        <button class="ft-btn" id="ft-BIO" onclick="filterTag('BIO')">Bioinformatics-Specific</button>
+        <button class="ft-btn" id="ft-LATEX" onclick="filterTag('LATEX')">End-to-End LaTeX + Figures</button>
+      </div>
+      <input class="search" id="search-input" type="text" oninput="renderCards()" placeholder="Search tools, features, or journals..." />
+    </div>
+
+    <div class="grid" id="cards-section"></div>
+
+    <div class="hidden" id="matrix-section">
+      <div class="panel">
+        <h2 style="margin-top:0">Side-by-Side Technical Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool / Framework</th>
+              <th>Role</th>
+              <th>Developer / Origin</th>
+              <th>Bioinformatics &amp; Leakage Rigor</th>
+              <th>Literature &amp; Citation Verification</th>
+              <th>Integration Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>veg/BARS</strong></td>
+              <td>Peer Review</td>
+              <td>Kosakovsky Pond Lab (Temple Univ.)</td>
+              <td>7-Pillar Quantitative Biology &amp; Genomics Audit</td>
+              <td>Preprint &amp; Web Claim Verification</td>
+              <td>Open-Source Protocol &amp; Scripts</td>
+            </tr>
+            <tr>
+              <td><strong>K-Dense-AI peer-review</strong></td>
+              <td>Peer Review</td>
+              <td>K-Dense AI</td>
+              <td>Biomedical Controls, Statistics &amp; Reproducibility</td>
+              <td>PubMed, bioRxiv &amp; Semantic Scholar</td>
+              <td>Native <code>SKILL.md</code> (Zero Key)</td>
+            </tr>
+            <tr>
+              <td><strong>ELIXIR DOME-ML</strong></td>
+              <td>Audit Standard</td>
+              <td>ELIXIR Europe (<em>Nature Methods</em>)</td>
+              <td>Gold-Standard Homology/Entity Split &amp; Imbalanced Metrics</td>
+              <td>Methodological Compliance Gate</td>
+              <td>YAML / Journal Checklist</td>
+            </tr>
+            <tr>
+              <td><strong>AllenAI MARG</strong></td>
+              <td>Peer Review</td>
+              <td>Allen Institute for AI (AI2)</td>
+              <td>Multi-Specialist Roundtable Critique</td>
+              <td>Distributed Claim-Evidence Cross-Check</td>
+              <td>Python Multi-Agent Pipeline</td>
+            </tr>
+            <tr>
+              <td><strong>PaperOrchestra</strong></td>
+              <td>Paper Writing</td>
+              <td>Google Cloud AI Research (arXiv:2604.05018)</td>
+              <td>Anti-Leakage Prompt + Step 5 Devil's Advocate</td>
+              <td>Semantic Scholar + Crossref + OpenAlex</td>
+              <td>Native <code>SKILL.md</code> + Streamlit UI</td>
+            </tr>
+            <tr>
+              <td><strong>Agent Laboratory</strong></td>
+              <td>Paper Writing</td>
+              <td>Johns Hopkins / Stanford (Schmidgall et al.)</td>
+              <td>Human-in-the-Loop Checkpoint Steering</td>
+              <td>Automated arXiv Retrieval</td>
+              <td>Python CLI Co-Pilot</td>
+            </tr>
+            <tr>
+              <td><strong>The AI Scientist v2</strong></td>
+              <td>Discovery + Writing</td>
+              <td>Sakana AI</td>
+              <td>Agentic Tree-Search Ablations + VLM Plot Critic</td>
+              <td>Semantic Scholar API</td>
+              <td>Autonomous Python Framework</td>
+            </tr>
+            <tr>
+              <td><strong>Stanford STORM</strong></td>
+              <td>Literature Synthesis</td>
+              <td>Stanford OVAL</td>
+              <td>Multi-Perspective Domain Expert Questioning</td>
+              <td>Deep Search + Dense Inline Citations</td>
+              <td>Python SDK / Web Interface</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0">Recommended Bioinformatics Lab Workflow (Drafting → Auditing → Submission)</h2>
+        <div class="workflow-steps">
+          <div class="step-box">
+            <div class="step-num">STEP 1 • AGGREGATE &amp; SURVEY</div>
+            <strong>agent-research-aggregator + STORM</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">Consolidate raw experiment logs/CSVs into verified tables and map recent PubMed/bioRxiv prior art.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 2 • MULTI-AGENT DRAFTING</div>
+            <strong>PaperOrchestra (Steps 1–4)</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">Generate structured outline, 300-DPI plots, fuzzy-verified BibTeX citations, and full LaTeX manuscript.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 3 • BIOINFORMATICS AUDIT</div>
+            <strong>ELIXIR DOME + veg/BARS + K-Dense</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">Verify sequence/protein disjointness, in-fold normalization, extreme-imbalance AUPRC/MCC, and runtime benchmarks.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 4 • FINAL PRE-REVIEW</div>
+            <strong>MARG / Content-Refinement-Agent</strong>
+            <p style="margin:6px 0 0;color:var(--muted)">Execute Devil's Advocate peer simulation with strict accept/revert gates prior to journal submission.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden" id="prompt-section">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+          <div>
+            <h2 style="margin:0">Unified Bioinformatics Pre-Review System Prompt</h2>
+            <span style="font-size:13px;color:var(--muted)">Integrates expert pre-review search discipline with ELIXIR DOME &amp; veg/BARS computational biology gates.</span>
+          </div>
+          <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">Copy Full Prompt</button>
+        </div>
+        <pre id="prompt-box">You are a leading computational biology and bioinformatics expert reviewer (on the editorial caliber of Bioinformatics, Nucleic Acids Research, Briefings in Bioinformatics, and Nature Machine Intelligence) engaged by a peer pre-review service. Your sole job is to make this unpublished manuscript substantially stronger before journal submission. You are advisory, not a gatekeeper.
+
+1. WORKFLOW &amp; VERIFICATION RULES
+- Read the entire manuscript, tables, and figure captions closely first.
+- Search PubMed, bioRxiv, arXiv, and Semantic Scholar thoroughly. Surface the closest, most recent, and most canonical prior methods or benchmarks the authors missed—especially anything that pre-empts novelty.
+- NEVER cite from memory. Verify every reference via search and provide a valid DOI or URL for every work cited.
+- Ban generic AI praise or filler ("Anti-LLM Trope Mandate"). Every sentence must deliver concrete, actionable scientific value.
+
+2. MANDATORY BIOINFORMATICS &amp; ELIXIR DOME AUDIT GATES
+- [Data &amp; Leakage]: Audit biological entity independence. Are train/validation/test splits strictly disjoint by sequence identity (e.g., CD-HIT/MMseqs2), evolutionary gene/protein family, structural fold, or patient/donor? Are decoy/negative sampling strategies realistic or vulnerable to trivial composition/motif shortcuts?
+- [Optimization]: Were feature scaling, position weight matrices (PWMs), embeddings, threshold selection, and hyperparameter tuning locked strictly inside training folds with zero test-set peeking?
+- [Model &amp; Baselines]: Are simple domain baselines (e.g., motif PWM, k-mer/logistic baseline) and current state-of-the-art predictors evaluated under identical test filters? Are parameter counts, hardware runtime, and allelic/species coverage limits stated transparently?
+- [Evaluation]: Under realistic biological class imbalance (e.g., whole-proteome or genome-wide scanning), are AUPRC, MCC, or precision-at-top-k reported alongside AUROC, with clustered bootstrap confidence intervals and multi-seed training variance?
+
+3. OUTPUT FORMAT (Clean Markdown Only — No Preamble)
+- Summary: Research question, methodological approach, and core empirical contribution.
+- Strengths: Specific methodological or empirical strengths that genuinely hold up.
+- Key Load-Bearing Issues (Top 2–4, Most Consequential First): Why each issue matters for a top bioinformatics journal and the exact check, ablation, or reframing that fixes it.
+- Specific Section-Anchored Comments: Concise points on equations, tables, figures, notation, or reproducibility.
+- Verified Literature &amp; Benchmarks to Engage: Exact citations with DOI/URL and a one-line explanation of how each connects.
+- Overall Assessment &amp; Venue Fit: Candid readiness rating (Ready to Submit / Minor Revisions / Major Revisions / Rethink) and best-fit bioinformatics journal recommendation.</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOOLS = [
+      {
+        cat: "review",
+        tags: ["BIO"],
+        badge: "Peer-Review Agent • Bioinformatics & Genomics",
+        name: "veg/BARS (Blinded AI Review System)",
+        org: "Kosakovsky Pond Lab • Temple University",
+        url: "https://github.com/veg/BARS",
+        summary: "Purpose-built automated peer-review system for quantitative biology, evolutionary genomics, statistical modeling, and bioinformatics preprints/manuscripts.",
+        highlights: [
+          "7-Pillar Rapid Audit covering methodological validity, statistical power, decoy/control rigor, and reproducibility.",
+          "Enforces an 'Anti-LLM Trope Mandate' eliminating generic praise and vague boilerplate critiques.",
+          "Includes repeatability and calibration verification scripts benchmarked across quantitative biology papers."
+        ],
+        bestFor: "Auditing dry-lab algorithm papers, sequence/evolutionary models, and statistical claims before submitting to Bioinformatics, MBE, or NAR."
+      },
+      {
+        cat: "review",
+        tags: ["SKILL", "BIO"],
+        badge: "Peer-Review Skill • Native SKILL.md",
+        name: "K-Dense-AI / scientific-agent-skills (peer-review)",
+        org: "K-Dense AI Open-Source Ecosystem",
+        url: "https://github.com/K-Dense-AI/scientific-agent-skills",
+        summary: "Modular SKILL.md instruction suite directing coding agents (Antigravity, Claude Code, Cursor) through evidence-bounded biomedical & computational biology manuscript reviews.",
+        highlights: [
+          "Zero external API keys required—executes directly inside host agents using built-in web search and Python tools.",
+          "Cross-checks biological claims against PubMed, bioRxiv, UniProt, and PDB literature.",
+          "Structured evaluation of experimental controls, multiple-testing corrections, bootstrap CIs, and figure clarity."
+        ],
+        bestFor: "Running interactive, zero-config biomedical and bioinformatics pre-reviews directly inside Antigravity."
+      },
+      {
+        cat: "review",
+        tags: ["BIO"],
+        badge: "Bioinformatics ML Standard • Nature Methods",
+        name: "MachineLearning-ELIXIR / dome-ml (DOME Standard)",
+        org: "ELIXIR Europe Machine Learning Focus Group",
+        url: "https://github.com/MachineLearning-ELIXIR/dome-ml",
+        summary: "Community-wide peer-review specification (Data, Optimization, Model, Evaluation) adopted by leading life-science and bioinformatics journals to audit supervised ML papers.",
+        highlights: [
+          "Targets the #1 cause of bioinformatics rejections: homology/paralog data leakage across train-test splits.",
+          "Audits strict in-fold preprocessing/threshold locking and demands AUPRC/MCC on imbalanced biological scans.",
+          "Machine-readable YAML definitions and structured compliance checklists ready for automated manuscript auditing."
+        ],
+        bestFor: "Ensuring 100% methodological compliance with Bioinformatics, Briefings in Bioinformatics, and Nature Methods ML standards."
+      },
+      {
+        cat: "review",
+        tags: [],
+        badge: "Multi-Agent Reviewer • Specialist Debate",
+        name: "allenai / marg-reviewer (MARG)",
+        org: "Allen Institute for Artificial Intelligence (AI2)",
+        url: "https://github.com/allenai/marg-reviewer",
+        summary: "Multi-Agent Review Generation framework assigning specialized reviewer personas (Methodology, Literature Verification, Clarity) that debate internally to surface deep flaws.",
+        highlights: [
+          "Overcomes single-pass LLM attention dilution on long technical manuscripts with dense supplementary tables.",
+          "Internal leader-specialist roundtables filter out shallow nitpicks and isolate high-impact technical weaknesses.",
+          "Complements PaperOrchestra's Step 5 Content-Refinement Devil's Advocate peer-review loop."
+        ],
+        bestFor: "Simulating a 3-reviewer editorial panel to stress-test complex multi-table ML and computational biology papers."
+      },
+      {
+        cat: "writing",
+        tags: ["SKILL", "LATEX"],
+        badge: "5-Agent Paper Writer • Installed Locally",
+        name: "PaperOrchestra (Google Research & SKILL.md Pack)",
+        org: "Song et al., 2026 (arXiv:2604.05018) • Google Research / Ar9av",
+        url: "https://github.com/google-research/paper-orchestra",
+        url2: "https://github.com/Ar9av/PaperOrchestra",
+        summary: "End-to-end five-agent pipeline transforming raw research ideas and experimental logs into submission-ready LaTeX manuscripts with verified citations and generated figures.",
+        highlights: [
+          "5 Specialized Agents: Outline → Parallel Plotting (VLM critique) + Literature Review (Semantic Scholar/Crossref fuzzy verification) → Multimodal Section Writing → Peer-Review Refinement.",
+          "Achieves 50–68% win-rate margins on literature synthesis and includes an Anti-Leakage grounding protocol.",
+          "Available both as a standalone Python/Streamlit framework and as a zero-API-key Antigravity SKILL.md bundle."
+        ],
+        bestFor: "Converting structured experimental logs + CSV tables into complete, compiled LaTeX conference/journal submissions."
+      },
+      {
+        cat: "writing",
+        tags: ["LATEX"],
+        badge: "Human-in-the-Loop Research Co-Pilot",
+        name: "SamuelSchmidgall / AgentLaboratory",
+        org: "Johns Hopkins University & Stanford Collaborators",
+        url: "https://github.com/SamuelSchmidgall/AgentLaboratory",
+        summary: "Autonomous multi-role research assistant workflow (PhD, Postdoc, ML Engineer, Professor agents) spanning literature review, code experimentation, and LaTeX report generation.",
+        highlights: [
+          "Designed explicitly for human-in-the-loop co-piloting—researchers steer checkpoints rather than ceding full control.",
+          "Integrates automated arXiv literature retrieval, iterative Python experiment debugging, and LaTeX compilation.",
+          "Produces both a formatted LaTeX manuscript and a clean companion code repository."
+        ],
+        bestFor: "Interactive co-piloted experimentation + LaTeX paper drafting when iterating rapidly on new ML hypotheses."
+      },
+      {
+        cat: "writing",
+        tags: ["LATEX"],
+        badge: "Autonomous Discovery & LaTeX Pipeline",
+        name: "SakanaAI / AI-Scientist-v2",
+        org: "Sakana AI",
+        url: "https://github.com/SakanaAI/AI-Scientist-v2",
+        summary: "Agentic tree-search discovery and manuscript-writing system capable of executing ablation experiments, critiquing figures with VLMs, and compiling full LaTeX papers.",
+        highlights: [
+          "Removes rigid human code templates in v2 via generalized experiment manager and VLM figure-inspection loops.",
+          "Includes an automated peer-review agent calibrated against NeurIPS/ICLR review rubrics.",
+          "Ideal reference architecture for automated ablation design and visual plot self-correction."
+        ],
+        bestFor: "Automated ablation exploration, VLM-guided scientific plotting, and workshop-to-conference LaTeX generation."
+      },
+      {
+        cat: "writing",
+        tags: [],
+        badge: "Deep Literature Synthesis & Survey Engine",
+        name: "stanford-oval / storm (STORM & Co-STORM)",
+        org: "Stanford Open Virtual Assistant Lab (OVAL)",
+        url: "https://github.com/stanford-oval/storm",
+        summary: "Synthesis of Topic Outlines through Retrieval and Multi-perspective Question Asking—simulates multi-expert interviews to write deeply cited background & survey articles.",
+        highlights: [
+          "Discovers diverse domain perspectives (e.g., structural immunology vs. deep sequence modeling) before outlining.",
+          "Grounds every claim in retrieved web/academic sources with dense inline citations, preventing hallucinated related work.",
+          "Co-STORM adds collaborative human-agent mind-mapping for scoping Introduction & Related Work sections."
+        ],
+        bestFor: "Writing comprehensive Introduction, Related Work, or Review/Survey papers in fast-moving biomedical domains."
+      }
+    ];
+
+    let activeTab = "all";
+    let activeTag = "ALL";
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      const showCards = (tab === "all" || tab === "review" || tab === "writing");
+      document.getElementById("filter-bar").classList.toggle("hidden", !showCards);
+      document.getElementById("cards-section").classList.toggle("hidden", !showCards);
+      document.getElementById("matrix-section").classList.toggle("hidden", tab !== "matrix");
+      document.getElementById("prompt-section").classList.toggle("hidden", tab !== "prompt");
+      if (showCards) renderCards();
+    }
+
+    function filterTag(tag) {
+      activeTag = tag;
+      document.querySelectorAll(".ft-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("ft-" + tag).classList.add("active");
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const container = document.getElementById("cards-section");
+      const filtered = TOOLS.filter(t => {
+        if (activeTab === "review" && t.cat !== "review") return false;
+        if (activeTab === "writing" && t.cat !== "writing") return false;
+        if (activeTag !== "ALL" && !t.tags.includes(activeTag)) return false;
+        if (q) {
+          const hay = (t.name + " " + t.org + " " + t.summary + " " + t.highlights.join(" ") + " " + t.bestFor).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = filtered.map(t => `
+        <article class="card">
+          <div>
+            <div class="badge-row">
+              <span class="badge ${t.cat}">${t.badge}</span>
+              <span class="org">${t.org}</span>
+            </div>
+            <h3>${t.name}</h3>
+            <p>${t.summary}</p>
+            <ul>
+              ${t.highlights.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div><strong>Best for:</strong> <span style="color:var(--muted)">${t.bestFor}</span></div>
+            <div class="links">
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer">GitHub Repository →</a>
+              ${t.url2 ? `<a href="${t.url2}" target="_blank" rel="noopener noreferrer">SKILL.md Skill Pack →</a>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function copyPrompt() {
+      const txt = document.getElementById("prompt-box").innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("copy-btn");
+        btn.innerText = "Copied!";
+        setTimeout(() => { btn.innerText = "Copy Full Prompt"; }, 2000);
+      });
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
